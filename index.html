@@ -17,6 +17,8 @@
 
 <div id="pearls"></div><div id="bar"></div><main id="app"></main><button id="eb">✎ EDIT</button><div id="ep"></div>
 
+<audio id="bgm" src="music.mp3" loop preload="none"></audio>
+<button id="mu" aria-label="Music">♪</button>
 <script id="data" type="application/json">
 {
   "intro": "Mr. and Mrs. M. Nasir cordially invite you to the wedding of their Beloved Daughter",
@@ -41,15 +43,16 @@
     {
       "id": "mehndi",
       "name": "Mehndi",
-      "date": "20 Dec 2026",
-      "time": "7:00 PM",
-      "venue": "Home of the Bride",
-      "mapQ": "https://maps.app.goo.gl/NskFVZTpxjCMC5dA8",
+      "date": "19 Dec 2026",
+      "time": "5:00 PM",
+      "venue": "Al-Sharif Events",
+      "address": "Girls Only Event",
+      "mapQ": "https://maps.app.goo.gl/U16zvhJB2RnubNiK7",
       "dress": "Yellow & Green",
       "sched": [
-        ["7:00 PM", "Guests arrive", "Welcome guests"],
-        ["8:00 PM", "Mehndi ceremony", "Henna & fun"],
-        ["10:00 PM", "Dinner", "Dinner is served"]
+        ["5:00 PM", "Guests arrive", "Welcome guests"],
+        ["8:00 PM", "Dinner", "Dinner is served"],
+        ["10:00 PM", "Mehndi ceremony", "Henna & fun"]
       ]
     },
     {
@@ -71,15 +74,14 @@
       "id": "walima",
       "name": "Walima",
       "date": "23 Dec 2026",
-      "time": "7:30 PM",
+      "time": "6:30 PM",
       "venue": "Haleema Siddique Banquet Hall",
-      "address": "Haleema Siddique Banquet Hall, Sambrial",
       "mapQ": "Haleema Siddique Banquet Hall, Sambrial",
       "dress": "Formal Attire",
       "sched": [
-        ["7:30 PM", "Guests arrive", "Welcome"],
-        ["8:30 PM", "Dinner", "Dinner is served"],
-        ["10:00 PM", "Farewell", "Thank you for coming"]
+        ["6:30 PM", "Guests arrive", "Welcome"],
+        ["7:30 PM", "Dinner", "Dinner is served"],
+        ["9:00 PM", "Farewell", "Thank you for coming"]
       ]
     }
   ]
@@ -108,9 +110,10 @@ function start(){var io=new IntersectionObserver(function(a){a.forEach(function(
  document.querySelectorAll('.sec').forEach(function(s){io.observe(s)});T=new Date(D.iso).getTime();tick();setInterval(tick,1000)}
 function pearls(){var p=$('pearls');for(var i=0;i<16;i++){var s=document.createElement('i'),z=4+Math.random()*7;s.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(14+Math.random()*14)+'s;animation-delay:-'+Math.random()*20+'s';p.appendChild(s)}}
 var env=$('env'),opened=0;
-function openEnv(skip){if(opened)return;opened=1;if(skip){env.style.display='none';document.body.classList.remove('lock');start();return}
+function openEnv(skip){if(opened)return;opened=1;$('bgm').play().catch(function(){});$('mu').style.display='block';if(skip){env.style.display='none';document.body.classList.remove('lock');start();return}
  env.classList.add('open');setTimeout(function(){env.style.display='none';document.body.classList.remove('lock');start()},1500)}
 env.addEventListener('click',function(){openEnv(0)});
+$('mu').onclick=function(){var a=$('bgm');if(a.paused){a.play();this.textContent='♪'}else{a.pause();this.textContent='✕'}};
 window.addEventListener('scroll',function(){var h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'},{passive:true});
 function fit(){document.querySelectorAll('.nm').forEach(function(n){n.style.fontSize='';var f=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>n.clientWidth&&f>18){f-=2;n.style.fontSize=f+'px'}})}
 render();fit();addEventListener('resize',fit);pearls();
