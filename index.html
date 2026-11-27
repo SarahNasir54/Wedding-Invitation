@@ -30,9 +30,9 @@
   "iso": "2026-12-22T17:00",
   "dress": "Formal Attire",
   "dressNote": "Dress beautifully, feel comfortable, and come ready to celebrate with us.",
-  "rsvpBy": "Kindly reply by 1 Dec 2026",
+  "rsvpBy": "Kindly reply by 10 Dec 2026",
   "wa": "923016182592",
-  "closing": "S & D",
+  
   "groups": {
     "all": ["mehndi", "wedding", "walima"],
     "mehndi-wedding": ["mehndi", "wedding"],
@@ -100,7 +100,7 @@ function render(){
  '<section class="sec"><div class="cap">Countdown to the wedding</div><h2 class="script">Are you ready?</h2><div class="cd"><div><b id="d">0</b><span>Days</span></div><div><b id="h">0</b><span>Hours</span></div><div><b id="m">0</b><span>Mins</span></div><div><b id="s">0</b><span>Secs</span></div></div></section>'+
  '<section class="sec"><div class="cap">Join us for</div><h2>Celebrations</h2>'+evs+'</section>'+
  '<section class="sec"><div class="frame"><div class="cap">Dress code</div><h2 class="script">'+e(D.dress)+'</h2><p>'+e(D.dressNote)+'</p></div></section>'+
- '<section class="sec"><div class="cap">'+e(D.rsvpBy)+'</div><h2 class="script">RSVP</h2><p>We can’t wait to celebrate with you.</p><img class="seal2" src="'+$('seal').src+'" alt=""><br><a class="btn" href="https://wa.me/'+e(String(D.wa).replace(/\D/g,''))+'?text=Hello!%20I%20will%20attend." target="_blank" rel="noopener">Reply on WhatsApp</a><p style="margin-top:28px">With love,</p><div class="names script" style="font-size:clamp(30px,10vw,44px)">'+e(D.closing)+'</div></section>';
+ '<section class="sec"><div class="cap">'+e(D.rsvpBy)+'</div><h2 class="script">RSVP</h2><p>We can’t wait to celebrate with you.</p><img class="seal2" src="'+$('seal').src+'" alt=""><br><a class="btn" href="https://wa.me/'+e(String(D.wa).replace(/\D/g,''))+'?text=Hello!%20I%20will%20attend." target="_blank" rel="noopener">Reply on WhatsApp</a><p style="margin-top:28px"></p><div class="names script" style="font-size:clamp(30px,10vw,44px)">'+e(D.closing)+'</div></section>';
  document.querySelectorAll('.sec > *:not(.names),.tl > div,.cd > div,.fn').forEach(function(x,i){x.classList.add('rv');x.style.setProperty('--i',x.parentNode.classList.contains('sec')?Array.prototype.indexOf.call(x.parentNode.children,x):i%4)});
 }
 var T,last={};
